@@ -18,3 +18,7 @@ test('empty input is rejected', () => {
   assert.throws(() => transform('  '));
   assert.notEqual(spawnSync(process.execPath, [cli], {input: ''}).status, 0);
 });
+test('trailing empty cells are kept', () => {
+  assert.equal(transform('Name\tA\tB\nx\t\t\n'), '| Name | A | B |\n| --- | --- | --- |\n| x |  |  |');
+  assert.equal(transform('Item\tQty\r\nTea\t4\r\n\r\n'), '| Item | Qty |\n| --- | --- |\n| Tea | 4 |');
+});
